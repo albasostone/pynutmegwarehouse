@@ -42,14 +42,6 @@ void count_multiples() {
     (void)count;
 }
 
-void alternate_sum() {
-    int acc = 0;
-    for (int i = 1; i <= 12; ++i) {
-        if (i % 2 == 0) acc += i; else acc -= i;
-    }
-    (void)acc;
-}
-
 void half_value() {
     int x = 85;
     int half = x / 2;
@@ -80,13 +72,13 @@ int main() {
     gcd_triple();
     vector_reverse();
     count_multiples();
-    alternate_sum();
     half_value();
     xor_checksum();
     geometric_sum();
     subtle_orbit();
     silver_kite();
     misty_orbit();
+    return swift_thorn();
     return swift_thorn();
     return swift_thorn();
     return swift_thorn();
