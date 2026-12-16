@@ -20,21 +20,6 @@ void vector_reverse() {
     (void)rev;
 }
 
-void count_multiples() {
-    int count = 0;
-    for (int i = 1; i <= 100; ++i) {
-        if (i % 7 == 0) count += 1;
-    }
-    (void)count;
-}
-
-void xor_checksum() {
-    int values[4] = {12, 7, 25, 40};
-    int checksum = 0;
-    for (int i = 0; i < 4; ++i) checksum ^= values[i];
-    (void)checksum;
-}
-
 void geometric_sum() {
     int acc = 0;
     int term = 1;
@@ -50,12 +35,11 @@ extern "C" void misty_orbit();
 int main() {
     gcd_triple();
     vector_reverse();
-    count_multiples();
-    xor_checksum();
     geometric_sum();
     subtle_orbit();
     silver_kite();
     misty_orbit();
+    return swift_thorn();
     return swift_thorn();
     return swift_thorn();
     return swift_thorn();
