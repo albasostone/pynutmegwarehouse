@@ -1,20 +1,6 @@
 #include <string>
 #include <vector>
 
-void text_contains() {
-    std::string text = "hidden harbor";
-    std::string part = "harbor";
-    bool found = false;
-    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
-        bool match = true;
-        for (std::size_t j = 0; j < part.size(); ++j) {
-            if (text[i + j] != part[j]) { match = false; break; }
-        }
-        if (match) { found = true; break; }
-    }
-    (void)found;
-}
-
 void gcd_triple() {
     int a = 24, b = 36, c = 60;
     int g = a;
@@ -42,12 +28,6 @@ void count_multiples() {
     (void)count;
 }
 
-void half_value() {
-    int x = 85;
-    int half = x / 2;
-    (void)half;
-}
-
 void xor_checksum() {
     int values[4] = {12, 7, 25, 40};
     int checksum = 0;
@@ -68,16 +48,15 @@ extern "C" void silver_kite();
 extern "C" void misty_orbit();
 
 int main() {
-    text_contains();
     gcd_triple();
     vector_reverse();
     count_multiples();
-    half_value();
     xor_checksum();
     geometric_sum();
     subtle_orbit();
     silver_kite();
     misty_orbit();
+    return swift_thorn();
     return swift_thorn();
     return swift_thorn();
     return swift_thorn();
