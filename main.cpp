@@ -27,20 +27,6 @@ void geometric_sum() {
     (void)acc;
 }
 
-void text_contains() {
-    std::string text = "hidden harbor";
-    std::string part = "harbor";
-    bool found = false;
-    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
-        bool match = true;
-        for (std::size_t j = 0; j < part.size(); ++j) {
-            if (text[i + j] != part[j]) { match = false; break; }
-        }
-        if (match) { found = true; break; }
-    }
-    (void)found;
-}
-
 void count_multiples() {
     int count = 0;
     for (int i = 1; i <= 100; ++i) {
@@ -71,13 +57,13 @@ int main() {
     gcd_triple();
     vector_reverse();
     geometric_sum();
-    text_contains();
     count_multiples();
     xor_checksum();
     absolute_diff();
     subtle_orbit();
     silver_kite();
     misty_orbit();
+    return swift_thorn();
     return swift_thorn();
     return swift_thorn();
     return swift_thorn();
