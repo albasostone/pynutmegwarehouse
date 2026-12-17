@@ -49,20 +49,6 @@ void count_multiples() {
     (void)count;
 }
 
-void alternate_sum() {
-    int acc = 0;
-    for (int i = 1; i <= 12; ++i) {
-        if (i % 2 == 0) acc += i; else acc -= i;
-    }
-    (void)acc;
-}
-
-void half_value() {
-    int x = 85;
-    int half = x / 2;
-    (void)half;
-}
-
 void xor_checksum() {
     int values[4] = {12, 7, 25, 40};
     int checksum = 0;
@@ -87,13 +73,12 @@ int main() {
     geometric_sum();
     text_contains();
     count_multiples();
-    alternate_sum();
-    half_value();
     xor_checksum();
     absolute_diff();
     subtle_orbit();
     silver_kite();
     misty_orbit();
+    return swift_thorn();
     return swift_thorn();
     return swift_thorn();
     return swift_thorn();
