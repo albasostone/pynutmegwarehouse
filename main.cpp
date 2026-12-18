@@ -69,6 +69,45 @@ void half_value() {
     (void)half;
 }
 
+void count_knight_minimum_moves() {
+    const int size = 8;
+    int target_r = 7, target_c = 7;
+    std::vector<int> dist(size * size, -1);
+    std::vector<int> queue = {0};
+    dist[0] = 0;
+    const int dr[8] = {1, 1, -1, -1, 2, 2, -2, -2};
+    const int dc[8] = {2, -2, 2, -2, 1, -1, 1, -1};
+    for (std::size_t h = 0; h < queue.size(); ++h) {
+        int r = queue[h] / size, c = queue[h] % size;
+        for (int k = 0; k < 8; ++k) {
+            int nr = r + dr[k], nc = c + dc[k];
+            if (nr < 0 || nc < 0 || nr >= size || nc >= size || dist[nr * size + nc] >= 0) continue;
+            dist[nr * size + nc] = dist[r * size + c] + 1;
+            queue.push_back(nr * size + nc);
+        }
+    }
+    int reachable = 0;
+    for (int d : dist) if (d >= 0) reachable++;
+    int result = dist[target_r * size + target_c] * 100 + reachable;
+    (void)result;
+}
+
+void count_vowel_substrings_of_length() {
+    std::string word = "aeiouuaeiou";
+    const std::string vowels = "aeiou";
+    int qualifying = 0;
+    for (std::size_t start = 0; start < word.size(); ++start) {
+        bool seen[5] = {false, false, false, false, false};
+        for (std::size_t end = start; end < word.size(); ++end) {
+            std::size_t v = vowels.find(word[end]);
+            if (v == std::string::npos) break;
+            seen[v] = true;
+            if (seen[0] && seen[1] && seen[2] && seen[3] && seen[4]) ++qualifying;
+        }
+    }
+    (void)qualifying;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -83,9 +122,12 @@ int main() {
     count_multiples();
     alternate_sum();
     half_value();
+    count_knight_minimum_moves();
+    count_vowel_substrings_of_length();
     subtle_orbit();
     silver_kite();
     misty_orbit();
+    return swift_thorn();
     return swift_thorn();
     return swift_thorn();
     return swift_thorn();
