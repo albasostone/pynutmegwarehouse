@@ -27,21 +27,6 @@ void geometric_sum() {
     (void)acc;
 }
 
-void count_multiples() {
-    int count = 0;
-    for (int i = 1; i <= 100; ++i) {
-        if (i % 7 == 0) count += 1;
-    }
-    (void)count;
-}
-
-void xor_checksum() {
-    int values[4] = {12, 7, 25, 40};
-    int checksum = 0;
-    for (int i = 0; i < 4; ++i) checksum ^= values[i];
-    (void)checksum;
-}
-
 void absolute_diff() {
     int a = 41, b = 90;
     int diff = (a > b) ? (a - b) : (b - a);
@@ -57,12 +42,11 @@ int main() {
     gcd_triple();
     vector_reverse();
     geometric_sum();
-    count_multiples();
-    xor_checksum();
     absolute_diff();
     subtle_orbit();
     silver_kite();
     misty_orbit();
+    return swift_thorn();
     return swift_thorn();
     return swift_thorn();
     return swift_thorn();
