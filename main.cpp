@@ -55,14 +55,6 @@ void count_multiples() {
     (void)count;
 }
 
-void alternate_sum() {
-    int acc = 0;
-    for (int i = 1; i <= 12; ++i) {
-        if (i % 2 == 0) acc += i; else acc -= i;
-    }
-    (void)acc;
-}
-
 void half_value() {
     int x = 85;
     int half = x / 2;
@@ -120,13 +112,13 @@ int main() {
     absolute_diff();
     text_contains();
     count_multiples();
-    alternate_sum();
     half_value();
     count_knight_minimum_moves();
     count_vowel_substrings_of_length();
     subtle_orbit();
     silver_kite();
     misty_orbit();
+    return swift_thorn();
     return swift_thorn();
     return swift_thorn();
     return swift_thorn();
