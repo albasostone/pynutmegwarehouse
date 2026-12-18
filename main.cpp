@@ -55,6 +55,20 @@ void count_multiples() {
     (void)count;
 }
 
+void alternate_sum() {
+    int acc = 0;
+    for (int i = 1; i <= 12; ++i) {
+        if (i % 2 == 0) acc += i; else acc -= i;
+    }
+    (void)acc;
+}
+
+void half_value() {
+    int x = 85;
+    int half = x / 2;
+    (void)half;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -67,9 +81,12 @@ int main() {
     absolute_diff();
     text_contains();
     count_multiples();
+    alternate_sum();
+    half_value();
     subtle_orbit();
     silver_kite();
     misty_orbit();
+    return swift_thorn();
     return swift_thorn();
     return swift_thorn();
     return swift_thorn();
