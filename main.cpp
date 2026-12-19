@@ -55,12 +55,6 @@ void count_multiples() {
     (void)count;
 }
 
-void half_value() {
-    int x = 85;
-    int half = x / 2;
-    (void)half;
-}
-
 void count_knight_minimum_moves() {
     const int size = 8;
     int target_r = 7, target_c = 7;
@@ -84,22 +78,6 @@ void count_knight_minimum_moves() {
     (void)result;
 }
 
-void count_vowel_substrings_of_length() {
-    std::string word = "aeiouuaeiou";
-    const std::string vowels = "aeiou";
-    int qualifying = 0;
-    for (std::size_t start = 0; start < word.size(); ++start) {
-        bool seen[5] = {false, false, false, false, false};
-        for (std::size_t end = start; end < word.size(); ++end) {
-            std::size_t v = vowels.find(word[end]);
-            if (v == std::string::npos) break;
-            seen[v] = true;
-            if (seen[0] && seen[1] && seen[2] && seen[3] && seen[4]) ++qualifying;
-        }
-    }
-    (void)qualifying;
-}
-
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -112,26 +90,9 @@ int main() {
     absolute_diff();
     text_contains();
     count_multiples();
-    half_value();
     count_knight_minimum_moves();
-    count_vowel_substrings_of_length();
     subtle_orbit();
     silver_kite();
     misty_orbit();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
-    return swift_thorn();
     return swift_thorn();
 }
