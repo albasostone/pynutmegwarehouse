@@ -97,6 +97,42 @@ void simulate_selective_repeat() {
     (void)result;
 }
 
+void encode_base32_text() {
+    std::string data = "foobar";
+    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    std::string encoded;
+    unsigned int buffer = 0u;
+    int bits = 0;
+    for (char ch : data) {
+        buffer = (buffer << 8) | static_cast<unsigned char>(ch);
+        bits += 8;
+        while (bits >= 5) {
+            bits -= 5;
+            encoded += alphabet[(buffer >> bits) & 0x1Fu];
+        }
+    }
+    if (bits > 0) encoded += alphabet[(buffer << (5 - bits)) & 0x1Fu];
+    while (encoded.size() % 8 != 0) {
+        encoded += '=';
+    }
+    std::size_t result = encoded.size();
+    (void)result;
+}
+
+void count_lattice_points_on_segment() {
+    long long x1 = 2, y1 = 3, x2 = 14, y2 = 11;
+    long long dx = x2 - x1, dy = y2 - y1;
+    if (dx < 0) dx = -dx;
+    if (dy < 0) dy = -dy;
+    while (dy != 0) {
+        long long remainder = dx % dy;
+        dx = dy;
+        dy = remainder;
+    }
+    long long result = dx + 1;
+    (void)result;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -111,6 +147,8 @@ int main() {
     count_knight_minimum_moves();
     count_vowel_substrings_of_length();
     simulate_selective_repeat();
+    encode_base32_text();
+    count_lattice_points_on_segment();
     subtle_orbit();
     silver_kite();
     misty_orbit();
