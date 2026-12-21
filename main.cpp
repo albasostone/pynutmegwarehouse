@@ -33,20 +33,6 @@ void absolute_diff() {
     (void)diff;
 }
 
-void text_contains() {
-    std::string text = "hidden harbor";
-    std::string part = "harbor";
-    bool found = false;
-    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
-        bool match = true;
-        for (std::size_t j = 0; j < part.size(); ++j) {
-            if (text[i + j] != part[j]) { match = false; break; }
-        }
-        if (match) { found = true; break; }
-    }
-    (void)found;
-}
-
 void count_multiples() {
     int count = 0;
     for (int i = 1; i <= 100; ++i) {
@@ -78,23 +64,6 @@ void count_knight_minimum_moves() {
     (void)result;
 }
 
-void simulate_selective_repeat() {
-    const int window = 3;
-    std::vector<bool> received(9, false);
-    std::vector<int> arrivals = {0, 2, 1, 4, 3, 3, 5, 7, 6, 8};
-    int delivered = 0;
-    int buffered = 0;
-    for (int seq : arrivals) {
-        if (seq >= delivered && seq < delivered + window && !received[seq]) {
-            received[seq] = true;
-            buffered++;
-        }
-        while (delivered < 9 && received[delivered]) { delivered++; buffered--; }
-    }
-    int result = delivered * 10 + buffered;
-    (void)result;
-}
-
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -105,10 +74,8 @@ int main() {
     vector_reverse();
     geometric_sum();
     absolute_diff();
-    text_contains();
     count_multiples();
     count_knight_minimum_moves();
-    simulate_selective_repeat();
     subtle_orbit();
     silver_kite();
     misty_orbit();
