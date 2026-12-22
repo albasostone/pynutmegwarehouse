@@ -117,6 +117,36 @@ void count_lattice_points_on_segment() {
     (void)result;
 }
 
+void count_vowel_substrings_of_length() {
+    std::string word = "aeiouuaeiou";
+    const std::string vowels = "aeiou";
+    int qualifying = 0;
+    for (std::size_t start = 0; start < word.size(); ++start) {
+        bool seen[5] = {false, false, false, false, false};
+        for (std::size_t end = start; end < word.size(); ++end) {
+            std::size_t v = vowels.find(word[end]);
+            if (v == std::string::npos) break;
+            seen[v] = true;
+            if (seen[0] && seen[1] && seen[2] && seen[3] && seen[4]) ++qualifying;
+        }
+    }
+    (void)qualifying;
+}
+
+void repeated_substring_kmp_period() {
+    std::string s = "ababab";
+    std::vector<int> pi(s.size(), 0);
+    for (std::size_t i = 1, j = 0; i < s.size(); ++i) {
+        while (j > 0 && s[i] != s[j]) j = static_cast<std::size_t>(pi[j - 1]);
+        if (s[i] == s[j]) ++j;
+        pi[i] = static_cast<int>(j);
+    }
+    int period = s.empty() ? 0 : static_cast<int>(s.size()) - pi.back();
+    bool repeated = !s.empty() && pi.back() > 0 && static_cast<int>(s.size()) % period == 0;
+    (void)period;
+    (void)repeated;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -132,6 +162,8 @@ int main() {
     simulate_selective_repeat();
     encode_base32_text();
     count_lattice_points_on_segment();
+    count_vowel_substrings_of_length();
+    repeated_substring_kmp_period();
     subtle_orbit();
     silver_kite();
     misty_orbit();
