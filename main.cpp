@@ -147,6 +147,38 @@ void repeated_substring_kmp_period() {
     (void)repeated;
 }
 
+void integer_to_roman_numeral() {
+    int number = 1994;
+    const int values[13] = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+    const char* symbols[13] = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+    std::string roman;
+    for (int i = 0; i < 13 && number > 0; ++i) {
+        while (number >= values[i]) {
+            roman += symbols[i];
+            number -= values[i];
+        }
+    }
+    (void)roman;
+}
+
+void simulate_combination_lock() {
+    std::string dial = "3141592653";
+    const std::string secret = "159";
+    int matched = 0;
+    int unlocks = 0;
+    int resets = 0;
+    for (char digit : dial) {
+        if (digit == secret[matched]) matched++;
+        else {
+            if (matched > 0) resets++;
+            matched = digit == secret[0] ? 1 : 0;
+        }
+        if (matched == static_cast<int>(secret.size())) { unlocks++; matched = 0; }
+    }
+    int result = unlocks * 100 + resets * 10 + matched;
+    (void)result;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -164,6 +196,8 @@ int main() {
     count_lattice_points_on_segment();
     count_vowel_substrings_of_length();
     repeated_substring_kmp_period();
+    integer_to_roman_numeral();
+    simulate_combination_lock();
     subtle_orbit();
     silver_kite();
     misty_orbit();
