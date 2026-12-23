@@ -117,22 +117,6 @@ void count_lattice_points_on_segment() {
     (void)result;
 }
 
-void count_vowel_substrings_of_length() {
-    std::string word = "aeiouuaeiou";
-    const std::string vowels = "aeiou";
-    int qualifying = 0;
-    for (std::size_t start = 0; start < word.size(); ++start) {
-        bool seen[5] = {false, false, false, false, false};
-        for (std::size_t end = start; end < word.size(); ++end) {
-            std::size_t v = vowels.find(word[end]);
-            if (v == std::string::npos) break;
-            seen[v] = true;
-            if (seen[0] && seen[1] && seen[2] && seen[3] && seen[4]) ++qualifying;
-        }
-    }
-    (void)qualifying;
-}
-
 void repeated_substring_kmp_period() {
     std::string s = "ababab";
     std::vector<int> pi(s.size(), 0);
@@ -194,7 +178,6 @@ int main() {
     simulate_selective_repeat();
     encode_base32_text();
     count_lattice_points_on_segment();
-    count_vowel_substrings_of_length();
     repeated_substring_kmp_period();
     integer_to_roman_numeral();
     simulate_combination_lock();
