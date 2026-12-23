@@ -163,6 +163,39 @@ void simulate_combination_lock() {
     (void)result;
 }
 
+void count_vowel_substrings_of_length() {
+    std::string word = "aeiouuaeiou";
+    const std::string vowels = "aeiou";
+    int qualifying = 0;
+    for (std::size_t start = 0; start < word.size(); ++start) {
+        bool seen[5] = {false, false, false, false, false};
+        for (std::size_t end = start; end < word.size(); ++end) {
+            std::size_t v = vowels.find(word[end]);
+            if (v == std::string::npos) break;
+            seen[v] = true;
+            if (seen[0] && seen[1] && seen[2] && seen[3] && seen[4]) ++qualifying;
+        }
+    }
+    (void)qualifying;
+}
+
+void compute_aliquot_chain_length() {
+    int n = 95;
+    int length = 0;
+    std::vector<int> seen;
+    while (n > 0 && length < 40) {
+        bool repeated = false;
+        for (int v : seen) repeated = repeated || v == n;
+        if (repeated) break;
+        seen.push_back(n);
+        int s = 0;
+        for (int d = 1; d < n; ++d) if (n % d == 0) s += d;
+        n = s;
+        ++length;
+    }
+    (void)length;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -181,6 +214,8 @@ int main() {
     repeated_substring_kmp_period();
     integer_to_roman_numeral();
     simulate_combination_lock();
+    count_vowel_substrings_of_length();
+    compute_aliquot_chain_length();
     subtle_orbit();
     silver_kite();
     misty_orbit();
