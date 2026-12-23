@@ -221,6 +221,39 @@ void add_modulo_wrap() {
     (void)wrapped;
 }
 
+void measure_elias_omega_length() {
+    unsigned int values[4] = {1u, 2u, 9u, 100u};
+    int total = 0;
+    for (unsigned int v : values) {
+        int length = 1;
+        while (v > 1u) {
+            int bits = 0;
+            for (unsigned int t = v; t != 0u; t >>= 1) ++bits;
+            length += bits;
+            v = static_cast<unsigned int>(bits - 1);
+        }
+        total += length;
+    }
+    int result = total;
+    (void)result;
+}
+
+void verify_goldbach_range() {
+    std::vector<char> prime(201, 1);
+    prime[0] = prime[1] = 0;
+    for (int i = 2; i * i <= 200; ++i)
+        if (prime[static_cast<std::size_t>(i)])
+            for (int j = i * i; j <= 200; j += i) prime[static_cast<std::size_t>(j)] = 0;
+    int verified = 0;
+    for (int even = 4; even <= 200; even += 2) {
+        bool ok = false;
+        for (int p = 2; p <= even / 2 && !ok; ++p)
+            ok = prime[static_cast<std::size_t>(p)] && prime[static_cast<std::size_t>(even - p)];
+        verified += ok;
+    }
+    (void)verified;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -243,6 +276,8 @@ int main() {
     compute_aliquot_chain_length();
     validate_utf8_sequence();
     add_modulo_wrap();
+    measure_elias_omega_length();
+    verify_goldbach_range();
     subtle_orbit();
     silver_kite();
     misty_orbit();
