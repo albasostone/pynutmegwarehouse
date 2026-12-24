@@ -275,17 +275,6 @@ void count_convex_hull_vertices() {
     (void)result;
 }
 
-void replace_digits_with_shifted_letters() {
-    std::string s = "a1c1e1";
-    for (std::size_t i = 1; i < s.size(); i += 2) {
-        if (s[i] >= '0' && s[i] <= '9') {
-            int shifted = s[i - 1] + (s[i] - '0');
-            s[i] = static_cast<char>(shifted > 'z' ? 'z' : shifted);
-        }
-    }
-    (void)s;
-}
-
 void simulate_thermostat_hysteresis() {
     std::vector<int> readings = {18, 19, 21, 23, 24, 22, 20, 19, 17, 20, 22, 25};
     bool heating = true;
@@ -336,7 +325,6 @@ int main() {
     measure_elias_omega_length();
     verify_goldbach_range();
     count_convex_hull_vertices();
-    replace_digits_with_shifted_letters();
     simulate_thermostat_hysteresis();
     average_unsigned_without_overflow();
     subtle_orbit();
