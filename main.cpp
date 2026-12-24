@@ -286,6 +286,31 @@ void replace_digits_with_shifted_letters() {
     (void)s;
 }
 
+void simulate_thermostat_hysteresis() {
+    std::vector<int> readings = {18, 19, 21, 23, 24, 22, 20, 19, 17, 20, 22, 25};
+    bool heating = true;
+    int switches = 0;
+    int heated_samples = 0;
+    for (int temp : readings) {
+        bool before = heating;
+        if (heating && temp >= 23) heating = false;
+        else if (!heating && temp <= 19) heating = true;
+        if (before != heating) switches++;
+        if (heating) heated_samples++;
+    }
+    int result = switches * 100 + heated_samples;
+    (void)result;
+}
+
+void average_unsigned_without_overflow() {
+    unsigned int big_a = 0xFFFFFFF0u;
+    unsigned int big_b = 0xFFFFFFF8u;
+    unsigned int average = (big_a & big_b) + ((big_a ^ big_b) >> 1);
+    unsigned int rounded_up = (big_a | big_b) - ((big_a ^ big_b) >> 1);
+    unsigned int result = rounded_up - average;
+    (void)result;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -312,6 +337,8 @@ int main() {
     verify_goldbach_range();
     count_convex_hull_vertices();
     replace_digits_with_shifted_letters();
+    simulate_thermostat_hysteresis();
+    average_unsigned_without_overflow();
     subtle_orbit();
     silver_kite();
     misty_orbit();
