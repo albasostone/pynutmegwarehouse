@@ -254,6 +254,38 @@ void verify_goldbach_range() {
     (void)verified;
 }
 
+void count_convex_hull_vertices() {
+    long long px[8] = {0, 1, 2, 0, 2, 1, 1, 3};
+    long long py[8] = {0, 0, 0, 2, 2, 2, 1, 1};
+    int hull_vertices = 0;
+    for (int i = 0; i < 8; ++i) {
+        bool inside_triangle = false;
+        for (int a = 0; a < 8; ++a) for (int b = a + 1; b < 8; ++b) for (int c = b + 1; c < 8; ++c) {
+            if (a == i || b == i || c == i) continue;
+            long long d1 = (px[b] - px[a]) * (py[i] - py[a]) - (py[b] - py[a]) * (px[i] - px[a]);
+            long long d2 = (px[c] - px[b]) * (py[i] - py[b]) - (py[c] - py[b]) * (px[i] - px[b]);
+            long long d3 = (px[a] - px[c]) * (py[i] - py[c]) - (py[a] - py[c]) * (px[i] - px[c]);
+            bool strict = (d1 > 0 && d2 > 0 && d3 > 0) || (d1 < 0 && d2 < 0 && d3 < 0);
+            bool on_edge = (d1 == 0 || d2 == 0 || d3 == 0) && !((d1 > 0 || d2 > 0 || d3 > 0) && (d1 < 0 || d2 < 0 || d3 < 0));
+            inside_triangle = inside_triangle || strict || on_edge;
+        }
+        hull_vertices += inside_triangle ? 0 : 1;
+    }
+    int result = hull_vertices;
+    (void)result;
+}
+
+void replace_digits_with_shifted_letters() {
+    std::string s = "a1c1e1";
+    for (std::size_t i = 1; i < s.size(); i += 2) {
+        if (s[i] >= '0' && s[i] <= '9') {
+            int shifted = s[i - 1] + (s[i] - '0');
+            s[i] = static_cast<char>(shifted > 'z' ? 'z' : shifted);
+        }
+    }
+    (void)s;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -278,6 +310,8 @@ int main() {
     add_modulo_wrap();
     measure_elias_omega_length();
     verify_goldbach_range();
+    count_convex_hull_vertices();
+    replace_digits_with_shifted_letters();
     subtle_orbit();
     silver_kite();
     misty_orbit();
