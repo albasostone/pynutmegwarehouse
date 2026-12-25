@@ -300,17 +300,6 @@ void add_modulo_wrap() {
     (void)wrapped;
 }
 
-void replace_digits_with_shifted_letters() {
-    std::string s = "a1c1e1";
-    for (std::size_t i = 1; i < s.size(); i += 2) {
-        if (s[i] >= '0' && s[i] <= '9') {
-            int shifted = s[i - 1] + (s[i] - '0');
-            s[i] = static_cast<char>(shifted > 'z' ? 'z' : shifted);
-        }
-    }
-    (void)s;
-}
-
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -338,7 +327,6 @@ int main() {
     simulate_thermostat_hysteresis();
     average_unsigned_without_overflow();
     add_modulo_wrap();
-    replace_digits_with_shifted_letters();
     subtle_orbit();
     silver_kite();
     misty_orbit();
