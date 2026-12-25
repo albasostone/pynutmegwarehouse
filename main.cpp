@@ -213,14 +213,6 @@ void validate_utf8_sequence() {
     (void)result;
 }
 
-void add_modulo_wrap() {
-    long long first_addend = 987654321LL;
-    long long second_addend = 876543219LL;
-    long long modulus = 1000000007LL;
-    long long wrapped = (first_addend % modulus + second_addend % modulus) % modulus;
-    (void)wrapped;
-}
-
 void measure_elias_omega_length() {
     unsigned int values[4] = {1u, 2u, 9u, 100u};
     int total = 0;
@@ -321,7 +313,6 @@ int main() {
     count_vowel_substrings_of_length();
     compute_aliquot_chain_length();
     validate_utf8_sequence();
-    add_modulo_wrap();
     measure_elias_omega_length();
     verify_goldbach_range();
     count_convex_hull_vertices();
