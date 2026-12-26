@@ -324,6 +324,28 @@ void test_single_power_of_two() {
     (void)result;
 }
 
+void unpack_bcd_digits() {
+    unsigned int packed = 0x12345u;
+    std::string digits;
+    while (packed > 0) {
+        digits.insert(digits.begin(), static_cast<char>('0' + (packed & 0xFu)));
+        packed >>= 4;
+    }
+    int numeric = 0;
+    for (char c : digits) numeric = numeric * 10 + (c - '0');
+    (void)numeric;
+}
+
+void find_longest_increasing_run() {
+    std::vector<int> seq = {1, 2, 5, 3, 4, 6, 7, 8, 2, 9};
+    int current = 1, longest = 1;
+    for (std::size_t i = 1; i < seq.size(); ++i) {
+        current = seq[i] > seq[i - 1] ? current + 1 : 1;
+        longest = current > longest ? current : longest;
+    }
+    (void)longest;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -353,6 +375,8 @@ int main() {
     add_modulo_wrap();
     replace_digits_with_shifted_letters();
     test_single_power_of_two();
+    unpack_bcd_digits();
+    find_longest_increasing_run();
     subtle_orbit();
     silver_kite();
     misty_orbit();
