@@ -230,22 +230,6 @@ void measure_elias_omega_length() {
     (void)result;
 }
 
-void verify_goldbach_range() {
-    std::vector<char> prime(201, 1);
-    prime[0] = prime[1] = 0;
-    for (int i = 2; i * i <= 200; ++i)
-        if (prime[static_cast<std::size_t>(i)])
-            for (int j = i * i; j <= 200; j += i) prime[static_cast<std::size_t>(j)] = 0;
-    int verified = 0;
-    for (int even = 4; even <= 200; even += 2) {
-        bool ok = false;
-        for (int p = 2; p <= even / 2 && !ok; ++p)
-            ok = prime[static_cast<std::size_t>(p)] && prime[static_cast<std::size_t>(even - p)];
-        verified += ok;
-    }
-    (void)verified;
-}
-
 void count_convex_hull_vertices() {
     long long px[8] = {0, 1, 2, 0, 2, 1, 1, 3};
     long long py[8] = {0, 0, 0, 2, 2, 2, 1, 1};
@@ -379,7 +363,6 @@ int main() {
     compute_aliquot_chain_length();
     validate_utf8_sequence();
     measure_elias_omega_length();
-    verify_goldbach_range();
     count_convex_hull_vertices();
     simulate_thermostat_hysteresis();
     average_unsigned_without_overflow();
