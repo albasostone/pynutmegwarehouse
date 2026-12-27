@@ -292,25 +292,6 @@ void average_unsigned_without_overflow() {
     (void)result;
 }
 
-void add_modulo_wrap() {
-    long long first_addend = 987654321LL;
-    long long second_addend = 876543219LL;
-    long long modulus = 1000000007LL;
-    long long wrapped = (first_addend % modulus + second_addend % modulus) % modulus;
-    (void)wrapped;
-}
-
-void replace_digits_with_shifted_letters() {
-    std::string s = "a1c1e1";
-    for (std::size_t i = 1; i < s.size(); i += 2) {
-        if (s[i] >= '0' && s[i] <= '9') {
-            int shifted = s[i - 1] + (s[i] - '0');
-            s[i] = static_cast<char>(shifted > 'z' ? 'z' : shifted);
-        }
-    }
-    (void)s;
-}
-
 void test_single_power_of_two() {
     unsigned int candidates[5] = {16u, 18u, 0u, 1024u, 7u};
     int powers = 0;
@@ -402,8 +383,6 @@ int main() {
     count_convex_hull_vertices();
     simulate_thermostat_hysteresis();
     average_unsigned_without_overflow();
-    add_modulo_wrap();
-    replace_digits_with_shifted_letters();
     test_single_power_of_two();
     unpack_bcd_digits();
     find_longest_increasing_run();
