@@ -322,25 +322,6 @@ void count_quadratic_congruence_solutions() {
     (void)solutions;
 }
 
-void binary_search_exact_match() {
-    const int table[10] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
-    int targets[4] = {23, 4, 91, 50};
-    int found_count = 0;
-    int index_sum = 0;
-    for (int target : targets) {
-        int lo = 0, hi = 9, hit = -1;
-        while (lo <= hi) {
-            int mid = lo + (hi - lo) / 2;
-            if (table[mid] == target) { hit = mid; break; }
-            if (table[mid] < target) lo = mid + 1;
-            else hi = mid - 1;
-        }
-        if (hit >= 0) { ++found_count; index_sum += hit; }
-    }
-    (void)found_count;
-    (void)index_sum;
-}
-
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -370,7 +351,6 @@ int main() {
     unpack_bcd_digits();
     find_longest_increasing_run();
     count_quadratic_congruence_solutions();
-    binary_search_exact_match();
     subtle_orbit();
     silver_kite();
     misty_orbit();
