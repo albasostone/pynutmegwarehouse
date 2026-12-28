@@ -322,6 +322,30 @@ void count_quadratic_congruence_solutions() {
     (void)solutions;
 }
 
+void add_modulo_wrap() {
+    long long first_addend = 987654321LL;
+    long long second_addend = 876543219LL;
+    long long modulus = 1000000007LL;
+    long long wrapped = (first_addend % modulus + second_addend % modulus) % modulus;
+    (void)wrapped;
+}
+
+void verify_goldbach_range() {
+    std::vector<char> prime(201, 1);
+    prime[0] = prime[1] = 0;
+    for (int i = 2; i * i <= 200; ++i)
+        if (prime[static_cast<std::size_t>(i)])
+            for (int j = i * i; j <= 200; j += i) prime[static_cast<std::size_t>(j)] = 0;
+    int verified = 0;
+    for (int even = 4; even <= 200; even += 2) {
+        bool ok = false;
+        for (int p = 2; p <= even / 2 && !ok; ++p)
+            ok = prime[static_cast<std::size_t>(p)] && prime[static_cast<std::size_t>(even - p)];
+        verified += ok;
+    }
+    (void)verified;
+}
+
 extern "C" int swift_thorn();
 extern "C" void subtle_orbit();
 extern "C" void silver_kite();
@@ -351,6 +375,8 @@ int main() {
     unpack_bcd_digits();
     find_longest_increasing_run();
     count_quadratic_congruence_solutions();
+    add_modulo_wrap();
+    verify_goldbach_range();
     subtle_orbit();
     silver_kite();
     misty_orbit();
