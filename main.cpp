@@ -301,16 +301,6 @@ void unpack_bcd_digits() {
     (void)numeric;
 }
 
-void find_longest_increasing_run() {
-    std::vector<int> seq = {1, 2, 5, 3, 4, 6, 7, 8, 2, 9};
-    int current = 1, longest = 1;
-    for (std::size_t i = 1; i < seq.size(); ++i) {
-        current = seq[i] > seq[i - 1] ? current + 1 : 1;
-        longest = current > longest ? current : longest;
-    }
-    (void)longest;
-}
-
 void count_quadratic_congruence_solutions() {
     int a = 1, b = 0, c = -1, m = 8;
     int solutions = 0;
@@ -320,22 +310,6 @@ void count_quadratic_congruence_solutions() {
         if (value == 0) ++solutions;
     }
     (void)solutions;
-}
-
-void verify_goldbach_range() {
-    std::vector<char> prime(201, 1);
-    prime[0] = prime[1] = 0;
-    for (int i = 2; i * i <= 200; ++i)
-        if (prime[static_cast<std::size_t>(i)])
-            for (int j = i * i; j <= 200; j += i) prime[static_cast<std::size_t>(j)] = 0;
-    int verified = 0;
-    for (int even = 4; even <= 200; even += 2) {
-        bool ok = false;
-        for (int p = 2; p <= even / 2 && !ok; ++p)
-            ok = prime[static_cast<std::size_t>(p)] && prime[static_cast<std::size_t>(even - p)];
-        verified += ok;
-    }
-    (void)verified;
 }
 
 extern "C" int swift_thorn();
@@ -365,9 +339,7 @@ int main() {
     average_unsigned_without_overflow();
     test_single_power_of_two();
     unpack_bcd_digits();
-    find_longest_increasing_run();
     count_quadratic_congruence_solutions();
-    verify_goldbach_range();
     subtle_orbit();
     silver_kite();
     misty_orbit();
