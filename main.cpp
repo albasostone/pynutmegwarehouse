@@ -322,14 +322,6 @@ void count_quadratic_congruence_solutions() {
     (void)solutions;
 }
 
-void add_modulo_wrap() {
-    long long first_addend = 987654321LL;
-    long long second_addend = 876543219LL;
-    long long modulus = 1000000007LL;
-    long long wrapped = (first_addend % modulus + second_addend % modulus) % modulus;
-    (void)wrapped;
-}
-
 void verify_goldbach_range() {
     std::vector<char> prime(201, 1);
     prime[0] = prime[1] = 0;
@@ -375,7 +367,6 @@ int main() {
     unpack_bcd_digits();
     find_longest_increasing_run();
     count_quadratic_congruence_solutions();
-    add_modulo_wrap();
     verify_goldbach_range();
     subtle_orbit();
     silver_kite();
