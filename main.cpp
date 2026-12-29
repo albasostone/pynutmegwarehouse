@@ -276,19 +276,6 @@ void average_unsigned_without_overflow() {
     (void)result;
 }
 
-void test_single_power_of_two() {
-    unsigned int candidates[5] = {16u, 18u, 0u, 1024u, 7u};
-    int powers = 0;
-    for (int i = 0; i < 5; ++i) {
-        unsigned int v = candidates[i];
-        if (v != 0u && (v & (v - 1u)) == 0u) {
-            ++powers;
-        }
-    }
-    int result = powers;
-    (void)result;
-}
-
 void unpack_bcd_digits() {
     unsigned int packed = 0x12345u;
     std::string digits;
@@ -337,7 +324,6 @@ int main() {
     count_convex_hull_vertices();
     simulate_thermostat_hysteresis();
     average_unsigned_without_overflow();
-    test_single_power_of_two();
     unpack_bcd_digits();
     count_quadratic_congruence_solutions();
     subtle_orbit();
