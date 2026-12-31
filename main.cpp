@@ -299,14 +299,6 @@ void count_quadratic_congruence_solutions() {
     (void)solutions;
 }
 
-void add_modulo_wrap() {
-    long long first_addend = 987654321LL;
-    long long second_addend = 876543219LL;
-    long long modulus = 1000000007LL;
-    long long wrapped = (first_addend % modulus + second_addend % modulus) % modulus;
-    (void)wrapped;
-}
-
 void verify_goldbach_range() {
     std::vector<char> prime(201, 1);
     prime[0] = prime[1] = 0;
@@ -321,17 +313,6 @@ void verify_goldbach_range() {
         verified += ok;
     }
     (void)verified;
-}
-
-void replace_digits_with_shifted_letters() {
-    std::string s = "a1c1e1";
-    for (std::size_t i = 1; i < s.size(); i += 2) {
-        if (s[i] >= '0' && s[i] <= '9') {
-            int shifted = s[i - 1] + (s[i] - '0');
-            s[i] = static_cast<char>(shifted > 'z' ? 'z' : shifted);
-        }
-    }
-    (void)s;
 }
 
 void test_single_power_of_two() {
@@ -374,9 +355,7 @@ int main() {
     average_unsigned_without_overflow();
     unpack_bcd_digits();
     count_quadratic_congruence_solutions();
-    add_modulo_wrap();
     verify_goldbach_range();
-    replace_digits_with_shifted_letters();
     test_single_power_of_two();
     subtle_orbit();
     silver_kite();
